@@ -477,13 +477,14 @@ if (page === 'quote') {
     $('#review').innerHTML = data().map(([s, k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd><dd class="ed"><button type="button" class="linkbtn" data-go="${s}">${m('edit')}</button></dd>`).join('');
   }
   function show(n, focus = true) {
+    n = Math.min(5, Math.max(1, n || 1));
     cur = n; reached = Math.max(reached, n);
     steps.forEach(s => { s.hidden = +s.dataset.step !== n; });
     prog.forEach((li, i) => { const k = i + 1; li.classList.toggle('on', k === n); li.classList.toggle('done', k < reached && k !== n || (k < n)); $('button', li).disabled = k > reached || k === n; $('button', li).setAttribute('aria-current', k === n ? 'step' : 'false'); });
     back.hidden = n === 1; next.hidden = n === 5; send.hidden = n !== 5;
     if (n === 5) review();
     $('#q-live').textContent = m('stepOf', n);
-    if (focus) { const h = $('.qstep:not([hidden]) legend h2', f); h.tabIndex = -1; h.focus({ preventScroll: true }); f.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+    if (focus) { const h = $('.qstep:not([hidden]) legend h2', f); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } f.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   }
   function tryGo(n) {
     for (let s = 1; s < Math.min(n, 5); s++) { const bad = rules[s](); if (bad.length) { show(s); setTimeout(() => (bad[0].querySelector ? (bad[0].querySelector('input') || bad[0]) : bad[0]).focus(), 30); return false; } }

@@ -73,7 +73,9 @@ def head(title, desc):
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Mukta:wght@500;700&amp;display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"LocalBusiness","name":"Godawari Enterprises","description":"Maker of PEB structures, industrial sheds, portable cabins, modular buildings and structural steel works","address":{{"@type":"PostalAddress","streetAddress":"Plot No. 39, Ganga Nagar, Tarodi Road, Kharabi","addressLocality":"Kamptee, Nagpur","postalCode":"441001","addressRegion":"Maharashtra","addressCountry":"IN"}}}}</script>
 <script>try{{var n=localStorage.getItem('gw-night');n=n?JSON.parse(n):(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(n)document.documentElement.dataset.night='1'}}catch(e){{}}</script>
@@ -298,7 +300,7 @@ def build_home():
 <div class="ctas"><a class="btn btn-o" href="quote.html">{ic("quote")}{L(QUOTE)}</a><a class="btn btn-g" href="services.html">{L("Explore services", "सेवाएँ देखें", "सेवा पाहा")} {ic("arrow")}</a></div>
 <div class="pick"><p>{L("What do you need?", "आपको क्या चाहिए?", "तुम्हाला काय हवे आहे?")}</p><div class="chips">{"".join(f'<a class="chip" href="{SURL(k)}">{L(t)}</a>' for k, t in chips_s)}{"".join(f'<a class="chip" href="products.html#{k}">{L(t)}</a>' for k, t in chips)}</div></div>
 </div>
-<div class="hero-art"><img src="img/hero.svg" alt="A Godawari site: a steel building, container office, site office cabin and security cabin" width="960" height="560"></div>
+<div class="hero-art"><img src="img/hero.svg" alt="A Godawari site: a steel building, container office, site office cabin and security cabin" width="960" height="560" fetchpriority="high" decoding="async"></div>
 </div></section>
 <section class="trust" aria-label="Why buyers trust Godawari"><div class="wrap">{"".join(f'<div>{ic(i)}<span><b>{L(a)}</b>{b}</span></div>' for i, a, b in trust)}</div></section>
 
@@ -507,7 +509,7 @@ def build_projects():
 <div class="chips pf" role="group" aria-label="Filter projects">{chips}</div>
 <div class="projects" id="pgrid">{cards}</div>
 </div></section>
-<dialog id="lb" class="wide lb" aria-label="Picture"><img id="lb-img" src="img/hero.svg" alt="" width="960" height="640"><p id="lb-cap"></p><div class="dlg-acts"><button type="button" class="btn btn-t" data-close>Close</button></div></dialog>
+<dialog id="lb" class="wide lb" aria-label="Picture"><img id="lb-img" src="img/mark.svg" alt="" width="960" height="640"><p id="lb-cap"></p><div class="dlg-acts"><button type="button" class="btn btn-t" data-close>Close</button></div></dialog>
 {cta_band()}'''
     page("projects.html", "Projects: Godawari Enterprises (test version)", "Delivered cabin projects by Godawari Enterprises.", body, "projects", "projects.html")
 
